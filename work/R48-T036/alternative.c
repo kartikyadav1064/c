@@ -3,6 +3,9 @@
 
 node_t *build_tree(int *tree_data, size_t tree_data_len)
 {
+   if (tree_data == NULL)
+      return NULL;
+
    node_t *root = NULL;
    for (size_t i = 0; i < tree_data_len; i++) {
       node_t **link = &root;
