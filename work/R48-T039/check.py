@@ -45,9 +45,9 @@ failing.write_text(
     "   if (r && r[0])\n      r[0] = r[0] == '9' ? '8' : '9';\n"
     "   return r;\n}\n")
 
-# empty test selection: the real test file with every RUN_TEST removed
+# empty test selection: every RUN_TEST kept (so it compiles) but never executed
 empty = fixtures / "empty_selection_test.c"
-empty.write_text(re.sub(r"^\s*RUN_TEST\(.*\n", "", (EX / cfg["test"][0]).read_text(), flags=re.M))
+empty.write_text(re.sub(r"^(\s*)RUN_TEST\(", r"\1if (0) RUN_TEST(", (EX / cfg["test"][0]).read_text(), flags=re.M))
 
 def parse(out):
     m = re.search(r"RESULT tests=(\d+) failures=(\d+)", out)
