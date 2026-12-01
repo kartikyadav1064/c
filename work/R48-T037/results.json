@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "solution": [
+      "secret_handshake.c",
+      "secret_handshake.h"
+    ],
+    "test": [
+      "test_secret_handshake.c"
+    ],
+    "example": [
+      ".meta/example.c",
+      ".meta/example.h"
+    ]
+  },
+  "versions": {
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "make": "GNU Make 3.81",
+    "python3": "Python 3.9.6"
+  },
+  "tests": {
+    "expected": [
+      11,
+      0,
+      0
+    ],
+    "actual": [
+      11,
+      0,
+      0
+    ],
+    "returncode": 0,
+    "output": "Compiling tests.out\n./test_secret_handshake.c:119:test_commands_wink_for_1:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:120:test_commands_double_blink_for_10:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:121:test_commands_close_your_eyes_for_100:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:122:test_commands_jump_for_1000:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:123:test_commands_combine_two_actions:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:124:test_commands_reverse_two_actions:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:125:test_commands_reversing_one_action_gives_the_same_action:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:126:test_commands_reversing_no_actions_still_gives_no_actions:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:127:test_commands_all_possible_actions:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:128:test_commands_reverse_all_possible_actions:\u001b[42mPASS\u001b[00m\n./test_secret_handshake.c:129:test_commands_do_nothing_for_zero:\u001b[42mPASS\u001b[00m\n\n-----------------------\n11 Tests 0 Failures 0 Ignored \n\u001b[42mOK\u001b[00m\n"
+  },
+  "demo": {
+    "input": "#include <stdio.h>\n#include <stdlib.h>\n\nstatic const char **make_colors(void)\n{\n   const char **colors = calloc(3, sizeof *colors);\n   if (colors)\n      colors[0] = \"red\";\n   return colors;\n}\n\nint main(void)\n{\n   const char *local[3] = {\"red\"};\n   const char **colors = make_colors();\n   if (!colors)\n      return 1;\n   printf(\"local array: %zu\\n\", sizeof local / sizeof local[0]);\n   printf(\"returned pointer: %zu\\n\", sizeof colors / sizeof colors[0]);\n   free(colors);\n   return 0;\n}\n",
+    "expected": "local array: 3\nreturned pointer: 1\n",
+    "published": "local array: 3\nreturned pointer: 1\n",
+    "actual": "local array: 3\nreturned pointer: 1\n",
+    "build_returncode": 0,
+    "build_errors": "",
+    "run_returncode": 0
+  }
+}
